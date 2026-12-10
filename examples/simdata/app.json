@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "license": "MIT",
   "description": "rigSimComponent example - cloth recipe at rest, plane, sphere",
-  "window": { "width": 800, "height": 600, "title": "rigSimComponent - simdata" },
+  "window": {
+    "width": 800,
+    "height": 600,
+    "title": "rigSimComponent - simdata"
+  },
   "dependencies": [
     {
       "name": "rigComponent",
@@ -18,6 +22,11 @@
     {
       "name": "rigSystems",
       "url": "https://github.com/rigkid/rigSystems.git",
+      "ref": "main"
+    },
+    {
+      "name": "rig3D",
+      "url": "https://github.com/rigkid/rig3D.git",
       "ref": "main"
     },
     {
