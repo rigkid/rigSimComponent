@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
-  "description": "Sim PODs: CRigidbody (rig.sim.rigidbody) plus x.rigkit.sim cloth/wind/plane/shape. DATA ONLY.",
+  "description": "Sim PODs: CRigidbody (rig.sim.rigidbody), CParticleEmitter (rig.sim.particle_emitter), plus x.rigkit.sim cloth/wind/plane/shape. DATA ONLY.",
   "dependencies": [
     {
       "name": "rigComponent",

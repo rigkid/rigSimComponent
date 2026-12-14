@@ -10,6 +10,7 @@
 #include "ecs/MEcs.h"
 #include "CDrawStyle.h"
 #include "CMesh.h"
+#include "CParticleEmitter.h"
 #include "CSimCloth.h"
 
 namespace rig {
@@ -87,6 +88,17 @@ entt::entity makeSphere(glm::vec3 position, float radius = 0.4f, float mass = 1.
 						glm::vec3 velocity = {0.f, 0.f, 0.f},
 						const rigkit::ecs::CDrawStyle& style = sphereFill(),
 						const std::string& name = {});
+
+/**
+ * @brief Particle emitter entity (`CTransform` + `CParticleEmitter` + `CRenderBlend`).
+ * @details Speaks `rig.sim.particle_emitter`. Step and GPU present live in **rigParticles**.
+ */
+entt::entity makeParticleEmitter(rigkit::MEcs& ecs, glm::vec3 position = {0.f, 0.f, 0.f},
+								 float rate = 40.f, float lifetime = 2.0f, int maxParticles = 1000,
+								 const std::string& name = {});
+entt::entity makeParticleEmitter(glm::vec3 position = {0.f, 0.f, 0.f}, float rate = 40.f,
+								 float lifetime = 2.0f, int maxParticles = 1000,
+								 const std::string& name = {});
 
 /**
  * @brief Fill `CMesh` positions and triangle indices from a cloth recipe.

@@ -17,6 +17,7 @@ add_library(${PACK_NAME} STATIC
 	src/rigSimComponent.h
 	src/simCreate.cpp
 	src/simCreate.h
+	src/CParticleEmitter.h
 	src/CRigidbody.h
 	src/CSimWorld.h
 	src/CSimWind.h

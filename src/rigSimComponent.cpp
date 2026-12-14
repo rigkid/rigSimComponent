@@ -3,6 +3,7 @@
 #include "core/RigKitEngine.h"
 #include "core/pack/PackRegistry.h"
 #include "ecs/MEcs.h"
+#include "CParticleEmitter.h"
 #include "CRigidbody.h"
 #include "CSimCloth.h"
 #include "CSimPlane.h"
@@ -32,6 +33,7 @@ void rigSimComponent::setup() {
 	}
 
 	ecs->registerComponent<ecs::CRigidbody>("Rigidbody", true);
+	ecs->registerComponent<ecs::CParticleEmitter>("ParticleEmitter", true);
 	ecs->registerComponent<ecs::CSimWorld>("SimWorld", true);
 	ecs->registerComponent<ecs::CSimWind>("SimWind", true);
 	ecs->registerComponent<ecs::CSimPlane>("SimPlane", true);

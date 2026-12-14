@@ -4,7 +4,7 @@
 
 Sim PODs. Data only.
 
-`CRigidbody` speaks `rig.sim.rigidbody` (launch velocity, mass, drag, optional gravity). Cloth, wind, plane, and shape are `x.rigkit.sim.*` extensions. Creators live in `rig::sim`. Step is **rigPhysics**; Jolt is **rigJolt**.
+`CRigidbody` speaks `rig.sim.rigidbody` (launch velocity, mass, drag, optional gravity). `CParticleEmitter` speaks `rig.sim.particle_emitter` (rate, lifetime, maxParticles, shapes, colours, optional gravity/seed). Cloth, wind, plane, and shape are `x.rigkit.sim.*` extensions. Creators live in `rig::sim`. Rigid/cloth step is **rigPhysics** / **rigJolt**; particle step and GPU present are **rigParticles**.
 
 ```bash
 cmake -S examples/simdata -B examples/simdata/build

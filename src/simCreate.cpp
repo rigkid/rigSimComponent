@@ -1,6 +1,8 @@
 #include "simCreate.h"
 
 #include "CMesh.h"
+#include "CParticleEmitter.h"
+#include "CRenderBlend.h"
 #include "CRigidbody.h"
 #include "CSelectable.h"
 #include "CSimPlane.h"
@@ -186,6 +188,29 @@ entt::entity makeSphere(glm::vec3 position, float radius, float mass, glm::vec3 
 						const rigkit::ecs::CDrawStyle& style, const std::string& name) {
 	auto* ecs = currentEcs();
 	return ecs ? makeSphere(*ecs, position, radius, mass, velocity, style, name) : entt::null;
+}
+
+entt::entity makeParticleEmitter(rigkit::MEcs& ecs, glm::vec3 position, float rate, float lifetime,
+								 int maxParticles, const std::string& name) {
+	auto e = ecs.createEntity(name.empty() ? "particle-emitter" : name);
+	rigkit::ecs::CTransform xf;
+	xf.position = position;
+	ecs.addComponent(e, xf);
+	rigkit::ecs::CParticleEmitter em;
+	em.rate = std::max(0.f, rate);
+	em.lifetime = std::max(1e-3f, lifetime);
+	em.maxParticles = std::max(1, maxParticles);
+	ecs.addComponent(e, em);
+	ecs.addComponent(e, rigkit::ecs::CRenderBlend{});
+	ecs.addComponent(e, rigkit::ecs::CSelectable{});
+	return e;
+}
+
+entt::entity makeParticleEmitter(glm::vec3 position, float rate, float lifetime, int maxParticles,
+								 const std::string& name) {
+	auto* ecs = currentEcs();
+	return ecs ? makeParticleEmitter(*ecs, position, rate, lifetime, maxParticles, name)
+			   : entt::null;
 }
 
 } // namespace sim
